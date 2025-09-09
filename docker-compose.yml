@@ -1,0 +1,12 @@
+services:
+  dashboard:
+    build: .  # Build the image from the Dockerfile in the current directory
+    ports:
+      - "8050:8050"  # Map host port 8050 to container port 8050
+    volumes:
+      # Share the 'data' folder from your host machine to /data inside the container
+      # Make sure your log files are in a folder named 'data' next to this file
+      # or adjust the path accordingly (e.g., ../your_data_folder:/data)
+      - ./data:/data:ro # 'ro' makes it read-only inside the container for safety
+    # Pass arguments to your application if needed via command
+    # command: run-dashboard --logdir /data --state /data/some_initial_state.json

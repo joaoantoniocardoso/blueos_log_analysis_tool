@@ -1,0 +1,7 @@
+data
+dev
+.venv
+*.pkl
+*.pyc
+__pycache__
+*.egg-info
